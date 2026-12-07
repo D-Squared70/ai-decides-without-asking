@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b100e">
+<title>ChatGPT and Claude Make Decisions for You Without Asking: the visuals and prompts</title>
+<meta name="description" content="Five rules that stop ChatGPT and Claude from making decisions for you without asking. Copy-ready prompts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@400;500;600;700&amp;family=Zilla+Slab:wght@600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b100e; --ink:#f5ecdb; --inkrgb:245,236,219; --card:#151d19; --card2:#1c2621;
+  --disp:'Zilla Slab','Rockwell','Georgia',serif;
+  --sans:'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;
+  --mono:'Spline Sans Mono','SFMono-Regular',Menlo,Consolas,monospace;
+  --acc:#ff7b66;--accrgb:255,123,102;
+}
+.c1{--acc:#ff7b66;--accrgb:255,123,102}
+.c2{--acc:#ffb84d;--accrgb:255,184,77}
+.c3{--acc:#d3e45c;--accrgb:211,228,92}
+.c4{--acc:#74e39a;--accrgb:116,227,154}
+.c5{--acc:#4fd9cf;--accrgb:79,217,207}
+.c6{--acc:#6cb8ff;--accrgb:108,184,255}
+.c7{--acc:#aaa5ff;--accrgb:170,165,255}
+.c8{--acc:#f58fd0;--accrgb:245,143,208}
+.c9{--acc:#eadfca;--accrgb:234,223,202}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(rgba(var(--inkrgb),.02) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(var(--inkrgb),.02) 1.5px,transparent 1.5px);background-size:168px 52px}
+.wrap{max-width:1112px;margin:0 auto;padding:40px 20px 72px}
+
+/* page header */
+.top{padding:0 6px 30px}
+.top .eyebrow{margin:0;font:600 14px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(var(--inkrgb),.6)}
+.top h1{margin:12px 0 0;font:700 40px/1.12 var(--disp);color:var(--ink);max-width:820px}
+.top .jump{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 18px;border-radius:8px;border:1.6px solid #aaa5ff;background:rgba(170,165,255,.14);color:var(--ink);font:600 16px/1 var(--sans);text-decoration:none}
+
+/* one slide = one card */
+.slide{position:relative;margin:0 0 26px;padding:30px 36px 38px;border-radius:14px;border:1.3px solid rgba(var(--inkrgb),.13);
+  background:radial-gradient(ellipse 60% 70% at 50% 60%,rgba(var(--accrgb),.08),rgba(var(--accrgb),0) 72%),rgba(21,29,25,.6);scroll-margin-top:16px}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.chip{display:inline-flex;align-items:stretch;height:34px;border:2px solid var(--acc);border-radius:4px;background:rgba(var(--accrgb),.17);box-shadow:0 0 14px rgba(var(--accrgb),.25);font:600 14px/30px var(--sans);color:var(--ink);white-space:nowrap}
+.chip b{width:28px;text-align:center;font:700 14px/30px var(--sans);color:#0f1512;background:var(--acc)}
+.chip b:empty{background:rgba(var(--accrgb),.3)}
+.chip span{padding:0 12px 0 10px}
+.no{font:500 14px/1 var(--mono);color:rgba(var(--inkrgb),.55);letter-spacing:.04em}
+.slide h2{margin:18px 0 0;font:700 35px/1.15 var(--disp);color:var(--ink);max-width:900px}
+.slide h2 .tg{color:var(--acc)}
+.slide .sub{margin:8px 0 0;font:500 20px/1.35 var(--sans);color:rgba(var(--inkrgb),.84)}
+.fig-box{margin-top:30px}
+.stack{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:26px}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+
+/* figures */
+svg.fig{display:block;width:100%;height:auto;overflow:visible}
+svg.tiny{display:block;max-width:100%;height:auto;overflow:visible}
+.fig-m,.tiny-m{display:none!important}
+svg text{font-family:var(--sans);fill:var(--ink)}
+.t15{font-size:15px}.t16{font-size:16px}.t17{font-size:17px}.t18{font-size:18px}.t19{font-size:19px}.t20{font-size:20px}.t22{font-size:22px}.t24{font-size:24px}.t26{font-size:26px}.t30{font-size:30px}.t34{font-size:34px}
+.b5{font-weight:500}.b6{font-weight:600}.b7{font-weight:700}.b8{font-weight:800}
+svg text.ta{fill:var(--acc)}
+svg text.soft{fill-opacity:.8}
+svg text.dimt{fill-opacity:.55}
+svg text.hd{font-size:15px;font-weight:700;letter-spacing:.09em;fill-opacity:.7}
+.k{fill:var(--card);stroke:rgba(var(--inkrgb),.46);stroke-width:1.6}
+.kf{fill:rgba(var(--accrgb),.13);stroke:var(--acc);stroke-width:2.2;filter:drop-shadow(0 0 14px rgba(var(--accrgb),.36))}
+.sh{fill:var(--card);stroke:rgba(var(--inkrgb),.5);stroke-width:1.6}
+.shh{fill:rgba(var(--inkrgb),.09)}
+.grid{fill:none;stroke:rgba(var(--inkrgb),.2);stroke-width:1.3}
+.cacc{fill:rgba(var(--accrgb),.17);stroke:var(--acc);stroke-width:2;filter:drop-shadow(0 0 10px rgba(var(--accrgb),.3))}
+.cdash{fill:rgba(var(--accrgb),.12);stroke:var(--acc);stroke-width:2;stroke-dasharray:6 5}
+.cblank{fill:rgba(var(--accrgb),.1);stroke:var(--acc);stroke-width:1.8;stroke-dasharray:5 5}
+.pd{fill:var(--card2);stroke:rgba(var(--inkrgb),.82);stroke-width:1.8;stroke-linejoin:round}
+.pdd{fill:none;stroke:rgba(var(--inkrgb),.7);stroke-width:1.8;stroke-linejoin:round;stroke-dasharray:6 5}
+.nf{fill:none}
+.pl{fill:none;stroke:rgba(var(--inkrgb),.42);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pl.thin{stroke-width:1.8}
+.pls{fill:none;stroke:rgba(var(--inkrgb),.85);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pa{fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.fa{fill:var(--acc)}
+.fi{fill:var(--ink)}
+.badge{fill:#0f1512;stroke:var(--acc);stroke-width:2}
+.badgen{fill:#0f1512;stroke:rgba(var(--inkrgb),.75);stroke-width:1.8}
+.pill{fill:rgba(var(--accrgb),.16);stroke:var(--acc);stroke-width:1.6}
+.pilln{fill:rgba(var(--inkrgb),.08);stroke:rgba(var(--inkrgb),.5);stroke-width:1.5}
+.tabn{fill:rgba(var(--inkrgb),.07);stroke:rgba(var(--inkrgb),.4);stroke-width:1.5}
+.taba{fill:rgba(var(--accrgb),.2);stroke:var(--acc);stroke-width:2}
+.strike{fill:none;stroke:rgba(var(--inkrgb),.8);stroke-width:2.2;stroke-linecap:round}
+.arr{fill:none;stroke:rgba(var(--inkrgb),.9);stroke-width:2.4;stroke-linecap:round}
+.arr-a{fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mk-ink{fill:rgba(245,236,219,.92)}
+.mk-acc{fill:var(--acc)}
+
+/* prompt panel: a cell note, marked by the corner triangle */
+.pp{position:relative;width:100%;overflow:hidden;background:#121a16;border:1.6px solid rgba(var(--inkrgb),.38);border-radius:10px;padding:18px 36px 28px;font-family:var(--mono);font-weight:500;color:var(--ink);font-size:21px;line-height:1.68;box-shadow:0 0 30px rgba(var(--accrgb),.08)}
+.pp::after{content:'';position:absolute;top:0;right:0;border-style:solid;border-width:0 30px 30px 0;border-color:transparent var(--acc) transparent transparent}
+.pph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 22px 14px 0;padding-bottom:14px;border-bottom:1px solid rgba(var(--inkrgb),.14)}
+.ppl{font:700 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:rgba(var(--inkrgb),.62)}
+.copy{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:0;border-radius:7px;background:var(--acc);color:#0f1512;font:700 16px/1 var(--sans);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s,filter .15s}
+.copy:hover{filter:brightness(1.08)}
+.copy:active{transform:scale(.97)}
+.copy svg{width:17px;height:17px;flex:none}
+.copy.done{background:#f5ecdb}
+.pp.long{font-size:18.5px;line-height:1.6}
+.pp p{margin:0 0 16px}
+.pp p:last-child,.pp ul:last-child{margin-bottom:0}
+.pp ul{list-style:none;margin:0;padding:0;counter-reset:r}
+.pp li{position:relative;padding-left:38px;margin:0;counter-increment:r}
+.pp li + li{margin-top:12px;padding-top:12px;border-top:1px solid rgba(var(--inkrgb),.15)}
+.pp li::before{content:counter(r);position:absolute;left:0;top:.2em;width:23px;height:23px;border-radius:4px;background:var(--acc);color:#0f1512;font:800 14.5px/23px var(--sans);text-align:center}
+.pp li + li::before{top:calc(.2em + 12px)}
+.hl{background:rgba(var(--accrgb),.2);color:#fffaf0;border-bottom:2px solid var(--acc);border-radius:4px;padding:1px 5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.var{border:1.6px solid var(--acc);color:var(--acc);border-radius:6px;padding:0 6px;white-space:nowrap}
+
+/* recap */
+.recap{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:14px;max-width:800px}
+.recap li{display:flex;align-items:center;gap:20px;padding:15px 18px;background:var(--card);border:1.6px solid rgba(var(--inkrgb),.46);border-radius:9px;font:600 24px/1.3 var(--sans)}
+.recap .n{flex:none;width:44px;height:44px;border-radius:6px;background:rgba(var(--inkrgb),.1);border:1.5px solid rgba(var(--inkrgb),.6);font:800 24px/41px var(--sans);text-align:center}
+.recap .q{color:rgba(var(--inkrgb),.8)}
+.recap strong{font-weight:800}
+
+.foot{margin:34px 6px 0;font:500 14px/1.5 var(--sans);color:rgba(var(--inkrgb),.5)}
+
+@media (max-width:760px){
+  .wrap{padding:22px 10px 48px}
+  .top{padding:0 6px 20px}
+  .top h1{font-size:28px}
+  .top .jump{font-size:15px;padding:12px 16px}
+  .slide{padding:18px 14px 22px;margin-bottom:16px;border-radius:12px}
+  .slide h2{font-size:25px;margin-top:14px}
+  .slide .sub{font-size:17px}
+  .chip{height:30px;font-size:13px;line-height:26px}
+  .chip b{width:24px;font-size:13px;line-height:26px}
+  .no{font-size:12px}
+  .fig-box{margin-top:20px}
+  .stack{margin-top:18px;gap:18px;align-items:stretch}
+  .fig-d,.tiny-d{display:none!important}
+  .fig-m{display:block!important;max-width:430px;margin:0 auto}
+  .tiny-m{display:block!important;width:100%;max-width:330px;margin:0 auto}
+  .pp,.pp.long{font-size:16px;line-height:1.6;padding:12px 16px 18px}
+  .pp::after{border-width:0 22px 22px 0}
+  .pph{margin:0 14px 12px 0;padding-bottom:12px}
+  .copy{min-height:44px;font-size:16px}
+  .pp p{margin-bottom:12px}
+  .pp li{padding-left:32px}
+  .pp li::before{width:21px;height:21px;font-size:13px;line-height:21px;top:.15em}
+  .pp li + li::before{top:calc(.15em + 12px)}
+  .var{white-space:normal}
+  .recap{margin-top:18px;gap:10px}
+  .recap li{gap:14px;padding:13px 14px;font-size:18px;align-items:flex-start}
+  .recap .n{width:34px;height:34px;font-size:18px;line-height:31px}
+  .recap .q{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">Visuals &amp; prompts</p>
+  <h1>ChatGPT and Claude Make Decisions for You Without Asking</h1>
+  <a class="jump" href="#all-rules">Jump to all five rules ↓</a>
+</header>
+
+<!-- 1 -->
+<section class="slide c1" id="hidden-decisions">
+<div class="meta"><div class="chip"><b></b><span>Hidden decisions</span></div><span class="no">01 / 15</span></div>
+<h2>Every job you hand over has small decisions hiding in it.</h2>
+<div class="fig-box">
+<svg class="fig fig-d" viewBox="0 10 1040 342" role="img" aria-label="Three hidden decisions: which price is right, does this discount count, stop or work around it"><rect class="k" x="10" y="18" width="326" height="326" rx="9"/><rect class="k" x="357" y="18" width="326" height="326" rx="9"/><rect class="k" x="704" y="18" width="326" height="326" rx="9"/><rect class="pd" x="33" y="92" width="120" height="92" rx="7"/><text x="93" y="122" text-anchor="middle" class="t16 b6 soft">Contract</text><text x="93" y="162" text-anchor="middle" class="t26 b7">$4,800</text><rect class="pd" x="193" y="92" width="120" height="92" rx="7"/><text x="253" y="122" text-anchor="middle" class="t16 b6 soft">Tracker</text><text x="253" y="162" text-anchor="middle" class="t26 b7">$4,200</text><text x="173" y="150" text-anchor="middle" class="t30 b7 ta">≠</text><text x="173" y="290" text-anchor="middle" class="t22 b6">Which price is right?</text><rect class="pilln" x="438" y="85" width="164" height="54" rx="27"/><text x="520" y="118.3" text-anchor="middle" class="t26 b7">10% off</text><path class="pa" d="M424,196 H616" stroke-dasharray="9 8"/><path class="pa" d="M424,166 l14,14 M438,166 l-14,14"/><text x="520" y="226" text-anchor="middle" class="t18 b6 soft">not signed</text><text x="520" y="290" text-anchor="middle" class="t22 b6">Does this discount count?</text><path class="pd" d="M821,76 H887 L913,102 V198 H821 Z"/><path class="pd nf" d="M887,76 V102 H913"/><path class="pl" d="M839,118 H895"/><path class="pl" d="M839,134 H895"/><path class="pl" d="M839,150 H895"/><path class="pl" d="M839,166 H871.5"/><circle class="badge" cx="911" cy="186" r="25"/><path class="pa" d="M904.6,184.2 v-6.4 a6.4,6.4 0 0 1 12.9,0 v6.4"/><rect class="fa" x="899" y="184.2" width="23.9" height="18.4" rx="3.7"/><text x="867" y="290" text-anchor="middle" class="t22 b6">Stop, or work around it?</text></svg>
+<svg class="fig fig-m" viewBox="0 0 330 732" role="img" aria-label="Three hidden decisions: which price is right, does this discount count, stop or work around it">
+<rect class="k" x="2" y="2" width="326" height="232" rx="9"/>
+<g transform="translate(-8,-60)"><rect class="pd" x="33" y="92" width="120" height="92" rx="7"/><text x="93" y="122" text-anchor="middle" class="t16 b6 soft">Contract</text><text x="93" y="162" text-anchor="middle" class="t26 b7">$4,800</text><rect class="pd" x="193" y="92" width="120" height="92" rx="7"/><text x="253" y="122" text-anchor="middle" class="t16 b6 soft">Tracker</text><text x="253" y="162" text-anchor="middle" class="t26 b7">$4,200</text><text x="173" y="150" text-anchor="middle" class="t30 b7 ta">≠</text></g>
+<text x="165" y="205" text-anchor="middle" class="t22 b6">Which price is right?</text>
+<rect class="k" x="2" y="250" width="326" height="232" rx="9"/>
+<g transform="translate(-355,188)"><rect class="pilln" x="438" y="85" width="164" height="54" rx="27"/><text x="520" y="118.3" text-anchor="middle" class="t26 b7">10% off</text><path class="pa" d="M424,196 H616" stroke-dasharray="9 8"/><path class="pa" d="M424,166 l14,14 M438,166 l-14,14"/><text x="520" y="226" text-anchor="middle" class="t18 b6 soft">not signed</text></g>
+<text x="165" y="453" text-anchor="middle" class="t22 b6">Does this discount count?</text>
+<rect class="k" x="2" y="498" width="326" height="232" rx="9"/>
+<g transform="translate(-702,436)"><path class="pd" d="M821,76 H887 L913,102 V198 H821 Z"/><path class="pd nf" d="M887,76 V102 H913"/><path class="pl" d="M839,118 H895"/><path class="pl" d="M839,134 H895"/><path class="pl" d="M839,150 H895"/><path class="pl" d="M839,166 H871.5"/><circle class="badge" cx="911" cy="186" r="25"/><path class="pa" d="M904.6,184.2 v-6.4 a6.4,6.4 0 0 1 12.9,0 v6.4"/><rect class="fa" x="899" y="184.2" width="23.9" height="18.4" rx="3.7"/></g>
+<text x="165" y="701" text-anchor="middle" class="t22 b6">Stop, or work around it?</text>
+</svg>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="slide c2" id="decision-1">
+<svg class="defs" aria-hidden="true"><defs><marker id="ah2" viewBox="0 0 12 12" markerWidth="13" markerHeight="13" refX="6" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-ink" d="M1.5,1.5 L11,6 L1.5,10.5 Z"/></marker><marker id="aha2" viewBox="0 0 12 12" markerWidth="13" markerHeight="13" refX="6" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-acc" d="M1.5,1.5 L11,6 L1.5,10.5 Z"/></marker></defs></svg>
+<div class="meta"><div class="chip"><b>1</b><span>File won’t open</span></div><span class="no">02 / 15</span></div>
+<h2><span class="tg">Decision 1:</span> A file won’t open. The AI works around it.</h2>
+<div class="fig-box">
+<svg class="fig fig-d" viewBox="0 24 1040 470" role="img" aria-label="10 contracts, 1 won't open. The AI should stop and tell you, but instead works around it with last year's file, a web search, or a guess"><path class="pd" d="M12,138 H44 L56,150 V198 H12 Z"/><path class="pd nf" d="M44,138 V150 H56"/><path class="pl thin" d="M21,164 H47"/><path class="pl thin" d="M21,174 H47"/><path class="pl thin" d="M21,184 H36.1"/><path class="pd" d="M70,138 H102 L114,150 V198 H70 Z"/><path class="pd nf" d="M102,138 V150 H114"/><path class="pl thin" d="M79,164 H105"/><path class="pl thin" d="M79,174 H105"/><path class="pl thin" d="M79,184 H94.1"/><path class="pd" d="M128,138 H160 L172,150 V198 H128 Z"/><path class="pd nf" d="M160,138 V150 H172"/><path class="pl thin" d="M137,164 H163"/><path class="pl thin" d="M137,174 H163"/><path class="pl thin" d="M137,184 H152.1"/><path class="pd" d="M186,138 H218 L230,150 V198 H186 Z"/><path class="pd nf" d="M218,138 V150 H230"/><path class="pl thin" d="M195,164 H221"/><path class="pl thin" d="M195,174 H221"/><path class="pl thin" d="M195,184 H210.1"/><path class="pd" d="M244,138 H276 L288,150 V198 H244 Z"/><path class="pd nf" d="M276,138 V150 H288"/><path class="pl thin" d="M253,164 H279"/><path class="pl thin" d="M253,174 H279"/><path class="pl thin" d="M253,184 H268.1"/><path class="pd" d="M12,222 H44 L56,234 V282 H12 Z"/><path class="pd nf" d="M44,222 V234 H56"/><path class="pl thin" d="M21,248 H47"/><path class="pl thin" d="M21,258 H47"/><path class="pl thin" d="M21,268 H36.1"/><path class="pd" d="M70,222 H102 L114,234 V282 H70 Z"/><path class="pd nf" d="M102,222 V234 H114"/><path class="pl thin" d="M79,248 H105"/><path class="pl thin" d="M79,258 H105"/><path class="pl thin" d="M79,268 H94.1"/><path class="pd" d="M128,222 H160 L172,234 V282 H128 Z"/><path class="pd nf" d="M160,222 V234 H172"/><path class="pl thin" d="M137,248 H163"/><path class="pl thin" d="M137,258 H163"/><path class="pl thin" d="M137,268 H152.1"/><path class="pd" d="M186,222 H218 L230,234 V282 H186 Z"/><path class="pd nf" d="M218,222 V234 H230"/><path class="pl thin" d="M195,248 H221"/><path class="pl thin" d="M195,258 H221"/><path class="pl thin" d="M195,268 H210.1"/><path class="pdd" d="M244,222 H276 L288,234 V282 H244 Z"/><path class="pdd nf" d="M276,222 V234 H288"/><circle class="badgen" cx="284" cy="274" r="17"/><path class="pls" d="M279.7,272.8 v-4.3 a4.3,4.3 0 0 1 8.7,0 v4.3"/><rect class="fi" x="275.9" y="272.8" width="16.1" height="12.4" rx="2.5"/><text x="150" y="338" text-anchor="middle" class="t20 b6">10 contracts, 1 won’t open</text><path class="arr-a" d="M322,196 C392,196 372,100 436,100 H462" marker-end="url(#aha2)"/><rect class="kf" x="470" y="36" width="548" height="128" rx="9"/><path class="fa" d="M998,36 H1011 a7,7 0 0 1 7,7 V56 Z"/><circle class="badge" cx="516" cy="100" r="19"/><path class="pa" d="M507.2,100.7 l6.1,6.4 l11.1,-13.2"/><text x="552" y="109" text-anchor="start" class="t26 b7">Stops and tells you</text><path class="arr" d="M322,240 C392,240 372,352 436,352 H462" marker-end="url(#ah2)"/><rect class="k" x="470" y="226" width="320" height="256" rx="9"/><text x="498" y="272" text-anchor="start" class="t26 b7">Works around it</text><rect class="pilln" x="498" y="296" width="264" height="46" rx="6"/><text x="518" y="326" text-anchor="start" class="t20 b6">last year’s file</text><rect class="pilln" x="498" y="354" width="264" height="46" rx="6"/><text x="518" y="384" text-anchor="start" class="t20 b6">a web search</text><rect class="pilln" x="498" y="412" width="264" height="46" rx="6"/><text x="518" y="442" text-anchor="start" class="t20 b6">a guess</text></svg>
+<svg class="fig fig-m" viewBox="0 0 362 608" role="img" aria-label="10 contracts, 1 won't open. The AI should stop and tell you, but instead works around it with last year's file, a web search, or a guess">
+<g transform="translate(42,-130)"><path class="pd" d="M12,138 H44 L56,150 V198 H12 Z"/><path class="pd nf" d="M44,138 V150 H56"/><path class="pl thin" d="M21,164 H47"/><path class="pl thin" d="M21,174 H47"/><path class="pl thin" d="M21,184 H36.1"/><path class="pd" d="M70,138 H102 L114,150 V198 H70 Z"/><path class="pd nf" d="M102,138 V150 H114"/><path class="pl thin" d="M79,164 H105"/><path class="pl thin" d="M79,174 H105"/><path class="pl thin" d="M79,184 H94.1"/><path class="pd" d="M128,138 H160 L172,150 V198 H128 Z"/><path class="pd nf" d="M160,138 V150 H172"/><path class="pl thin" d="M137,164 H163"/><path class="pl thin" d="M137,174 H163"/><path class="pl thin" d="M137,184 H152.1"/><path class="pd" d="M186,138 H218 L230,150 V198 H186 Z"/><path class="pd nf" d="M218,138 V150 H230"/><path class="pl thin" d="M195,164 H221"/><path class="pl thin" d="M195,174 H221"/><path class="pl thin" d="M195,184 H210.1"/><path class="pd" d="M244,138 H276 L288,150 V198 H244 Z"/><path class="pd nf" d="M276,138 V150 H288"/><path class="pl thin" d="M253,164 H279"/><path class="pl thin" d="M253,174 H279"/><path class="pl thin" d="M253,184 H268.1"/><path class="pd" d="M12,222 H44 L56,234 V282 H12 Z"/><path class="pd nf" d="M44,222 V234 H56"/><path class="pl thin" d="M21,248 H47"/><path class="pl thin" d="M21,258 H47"/><path class="pl thin" d="M21,268 H36.1"/><path class="pd" d="M70,222 H102 L114,234 V282 H70 Z"/><path class="pd nf" d="M102,222 V234 H114"/><path class="pl thin" d="M79,248 H105"/><path class="pl thin" d="M79,258 H105"/><path class="pl thin" d="M79,268 H94.1"/><path class="pd" d="M128,222 H160 L172,234 V282 H128 Z"/><path class="pd nf" d="M160,222 V234 H172"/><path class="pl thin" d="M137,248 H163"/><path class="pl thin" d="M137,258 H163"/><path class="pl thin" d="M137,268 H152.1"/><path class="pd" d="M186,222 H218 L230,234 V282 H186 Z"/><path class="pd nf" d="M218,222 V234 H230"/><path class="pl thin" d="M195,248 H221"/><path class="pl thin" d="M195,258 H221"/><path class="pl thin" d="M195,268 H210.1"/><path class="pdd" d="M244,222 H276 L288,234 V282 H244 Z"/><path class="pdd nf" d="M276,222 V234 H288"/><circle class="badgen" cx="284" cy="274" r="17"/><path class="pls" d="M279.7,272.8 v-4.3 a4.3,4.3 0 0 1 8.7,0 v4.3"/><rect class="fi" x="275.9" y="272.8" width="16.1" height="12.4" rx="2.5"/></g>
+<text x="192" y="192" text-anchor="middle" class="t20 b6">10 contracts, 1 won’t open</text>
+<path class="arr-a" d="M192,206 V226" marker-end="url(#aha2)"/>
+<rect class="kf" x="26" y="236" width="332" height="92" rx="9"/><path class="fa" d="M338,236 H351 a7,7 0 0 1 7,7 V256 Z"/>
+<circle class="badge" cx="60" cy="282" r="19"/><path class="pa" d="M51.2,282.7 l6.1,6.4 l11.1,-13.2"/>
+<text x="92" y="290" text-anchor="start" class="t24 b7">Stops and tells you</text>
+<path class="arr" d="M150,206 C70,206 12,212 12,260 V372 Q12,386 18,386" marker-end="url(#ah2)"/>
+<rect class="k" x="26" y="352" width="332" height="252" rx="9"/>
+<text x="54" y="396" text-anchor="start" class="t26 b7">Works around it</text>
+<rect class="pilln" x="54" y="418" width="276" height="46" rx="6"/><text x="74" y="448" text-anchor="start" class="t20 b6">last year’s file</text>
+<rect class="pilln" x="54" y="474" width="276" height="46" rx="6"/><text x="74" y="504" text-anchor="start" class="t20 b6">a web search</text>
+<rect class="pilln" x="54" y="530" width="276" height="46" rx="6"/><text x="74" y="560" text-anchor="start" class="t20 b6">a guess</text>
+</svg>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="slide c2" id="rule-1">
+<div class="meta"><div class="chip"><b>1</b><span>File won’t open</span></div><span class="no">03 / 15</span></div>
+<h2><span class="tg">Rule 1:</span> List what you could open. Don’t work around it.</h2>
+<div class="stack">
+<div class="pp"><div class="pph"><span class="ppl">Prompt</span><button class="copy" type="button">Copy prompt</button></div><div class="ppb"><p>Before you start, <span class="hl">list every file and link you need</span>, and say whether you could open each one.</p><p>If you can't open something, tell me. <span class="hl">Don't work around it.</span></p></div></div>
+<svg class="tiny tiny-d" viewBox="0 0 680 74" width="680" height="74" aria-hidden="true"><path class="pd" d="M2,4 H33 L44,15 V60 H2 Z"/><path class="pd nf" d="M33,4 V15 H44"/><path class="pl thin" d="M10,28 H35"/><path class="pl thin" d="M10,37 H35"/><path class="pl thin" d="M10,46 H24.5"/><circle class="badgen" cx="40" cy="56" r="11.5"/><path class="pls" d="M34.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M68,4 H99 L110,15 V60 H68 Z"/><path class="pd nf" d="M99,4 V15 H110"/><path class="pl thin" d="M76,28 H101"/><path class="pl thin" d="M76,37 H101"/><path class="pl thin" d="M76,46 H90.5"/><circle class="badgen" cx="106" cy="56" r="11.5"/><path class="pls" d="M100.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M134,4 H165 L176,15 V60 H134 Z"/><path class="pd nf" d="M165,4 V15 H176"/><path class="pl thin" d="M142,28 H167"/><path class="pl thin" d="M142,37 H167"/><path class="pl thin" d="M142,46 H156.5"/><circle class="badgen" cx="172" cy="56" r="11.5"/><path class="pls" d="M166.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M200,4 H231 L242,15 V60 H200 Z"/><path class="pd nf" d="M231,4 V15 H242"/><path class="pl thin" d="M208,28 H233"/><path class="pl thin" d="M208,37 H233"/><path class="pl thin" d="M208,46 H222.5"/><circle class="badgen" cx="238" cy="56" r="11.5"/><path class="pls" d="M232.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M266,4 H297 L308,15 V60 H266 Z"/><path class="pd nf" d="M297,4 V15 H308"/><path class="pl thin" d="M274,28 H299"/><path class="pl thin" d="M274,37 H299"/><path class="pl thin" d="M274,46 H288.5"/><circle class="badgen" cx="304" cy="56" r="11.5"/><path class="pls" d="M298.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M332,4 H363 L374,15 V60 H332 Z"/><path class="pd nf" d="M363,4 V15 H374"/><path class="pl thin" d="M340,28 H365"/><path class="pl thin" d="M340,37 H365"/><path class="pl thin" d="M340,46 H354.5"/><circle class="badgen" cx="370" cy="56" r="11.5"/><path class="pls" d="M364.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M398,4 H429 L440,15 V60 H398 Z"/><path class="pd nf" d="M429,4 V15 H440"/><path class="pl thin" d="M406,28 H431"/><path class="pl thin" d="M406,37 H431"/><path class="pl thin" d="M406,46 H420.5"/><circle class="badgen" cx="436" cy="56" r="11.5"/><path class="pls" d="M430.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M464,4 H495 L506,15 V60 H464 Z"/><path class="pd nf" d="M495,4 V15 H506"/><path class="pl thin" d="M472,28 H497"/><path class="pl thin" d="M472,37 H497"/><path class="pl thin" d="M472,46 H486.5"/><circle class="badgen" cx="502" cy="56" r="11.5"/><path class="pls" d="M496.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M530,4 H561 L572,15 V60 H530 Z"/><path class="pd nf" d="M561,4 V15 H572"/><path class="pl thin" d="M538,28 H563"/><path class="pl thin" d="M538,37 H563"/><path class="pl thin" d="M538,46 H552.5"/><circle class="badgen" cx="568" cy="56" r="11.5"/><path class="pls" d="M562.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pdd" d="M596,4 H627 L638,15 V60 H596 Z"/><path class="pdd nf" d="M627,4 V15 H638"/><circle class="badge" cx="634" cy="56" r="13"/><path class="pa" d="M629.4,51.4 L638.6,60.6 M638.6,51.4 L629.4,60.6"/></svg>
+<svg class="tiny tiny-m" viewBox="0 0 320 144" aria-hidden="true"><path class="pd" d="M2,4 H33 L44,15 V60 H2 Z"/><path class="pd nf" d="M33,4 V15 H44"/><path class="pl thin" d="M10,28 H35"/><path class="pl thin" d="M10,37 H35"/><path class="pl thin" d="M10,46 H24.5"/><circle class="badgen" cx="40" cy="56" r="11.5"/><path class="pls" d="M34.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M68,4 H99 L110,15 V60 H68 Z"/><path class="pd nf" d="M99,4 V15 H110"/><path class="pl thin" d="M76,28 H101"/><path class="pl thin" d="M76,37 H101"/><path class="pl thin" d="M76,46 H90.5"/><circle class="badgen" cx="106" cy="56" r="11.5"/><path class="pls" d="M100.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M134,4 H165 L176,15 V60 H134 Z"/><path class="pd nf" d="M165,4 V15 H176"/><path class="pl thin" d="M142,28 H167"/><path class="pl thin" d="M142,37 H167"/><path class="pl thin" d="M142,46 H156.5"/><circle class="badgen" cx="172" cy="56" r="11.5"/><path class="pls" d="M166.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M200,4 H231 L242,15 V60 H200 Z"/><path class="pd nf" d="M231,4 V15 H242"/><path class="pl thin" d="M208,28 H233"/><path class="pl thin" d="M208,37 H233"/><path class="pl thin" d="M208,46 H222.5"/><circle class="badgen" cx="238" cy="56" r="11.5"/><path class="pls" d="M232.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M266,4 H297 L308,15 V60 H266 Z"/><path class="pd nf" d="M297,4 V15 H308"/><path class="pl thin" d="M274,28 H299"/><path class="pl thin" d="M274,37 H299"/><path class="pl thin" d="M274,46 H288.5"/><circle class="badgen" cx="304" cy="56" r="11.5"/><path class="pls" d="M298.7,56.4 l3.7,3.9 l6.7,-8"/><g transform="translate(-330,72)"><path class="pd" d="M332,4 H363 L374,15 V60 H332 Z"/><path class="pd nf" d="M363,4 V15 H374"/><path class="pl thin" d="M340,28 H365"/><path class="pl thin" d="M340,37 H365"/><path class="pl thin" d="M340,46 H354.5"/><circle class="badgen" cx="370" cy="56" r="11.5"/><path class="pls" d="M364.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M398,4 H429 L440,15 V60 H398 Z"/><path class="pd nf" d="M429,4 V15 H440"/><path class="pl thin" d="M406,28 H431"/><path class="pl thin" d="M406,37 H431"/><path class="pl thin" d="M406,46 H420.5"/><circle class="badgen" cx="436" cy="56" r="11.5"/><path class="pls" d="M430.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M464,4 H495 L506,15 V60 H464 Z"/><path class="pd nf" d="M495,4 V15 H506"/><path class="pl thin" d="M472,28 H497"/><path class="pl thin" d="M472,37 H497"/><path class="pl thin" d="M472,46 H486.5"/><circle class="badgen" cx="502" cy="56" r="11.5"/><path class="pls" d="M496.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pd" d="M530,4 H561 L572,15 V60 H530 Z"/><path class="pd nf" d="M561,4 V15 H572"/><path class="pl thin" d="M538,28 H563"/><path class="pl thin" d="M538,37 H563"/><path class="pl thin" d="M538,46 H552.5"/><circle class="badgen" cx="568" cy="56" r="11.5"/><path class="pls" d="M562.7,56.4 l3.7,3.9 l6.7,-8"/><path class="pdd" d="M596,4 H627 L638,15 V60 H596 Z"/><path class="pdd nf" d="M627,4 V15 H638"/><circle class="badge" cx="634" cy="56" r="13"/><path class="pa" d="M629.4,51.4 L638.6,60.6 M638.6,51.4 L629.4,60.6"/></g></svg>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="slide c3" id="decision-2">
+<svg class="defs" aria-hidden="true"><defs><marker id="ah4" viewBox="0 0 12 12" markerWidth="13" markerHeight="13" refX="6" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-ink" d="M1.5,1.5 L11,6 L1.5,10.5 Z"/></marker></defs></svg>
+<div class="meta"><div class="chip"><b>2</b><span>Number is missing</span></div><span class="no">04 / 15</span></div>
+<h2><span class="tg">Decision 2:</span> A price is missing. The AI fills in last year’s.</h2>
+<div class="fig-box">
+<svg class="fig fig-d" viewBox="0 16 1040 384" role="img" aria-label="The contract says see attached price sheet, but the price sheet is missing. The AI fills Cobalt Phones with last year's price"><path class="pd" d="M10,26 H266 L310,70 V342 H10 Z"/><path class="pd nf" d="M266,26 V70 H310"/><text x="36" y="70" text-anchor="start" class="hd">CONTRACT</text><path class="pl" d="M36,102 H262"/><path class="pl" d="M36,122 H167.1"/><rect class="cdash" x="26" y="148" width="268" height="48" rx="6"/><text x="160" y="179" text-anchor="middle" class="t17 b6">Price: see attached price sheet</text><path class="pl" d="M36,226 H282"/><path class="pl" d="M36,246 H282"/><path class="pl" d="M36,266 H282"/><path class="pl" d="M36,286 H282"/><path class="pl" d="M36,306 H178.7"/><path class="pdd" d="M340,214 H426 L452,240 V354 H340 Z"/><path class="pdd nf" d="M426,214 V240 H452"/><text x="396" y="296" text-anchor="middle" class="t34 b7 ta">?</text><text x="396" y="388" text-anchor="middle" class="t19 b6">Price sheet missing</text><path class="arr" d="M324,112 H512" marker-end="url(#ah4)"/><rect class="sh" x="520" y="34" width="420" height="210" rx="7"/><path class="shh" d="M527,34 H933 a7,7 0 0 1 7,7 V76 H520 V41 a7,7 0 0 1 7,-7 Z"/><path class="grid" d="M770,35 V243"/><path class="grid" d="M521,76 H939"/><path class="grid" d="M521,132 H939"/><path class="grid" d="M521,188 H939"/><text x="536" y="60.5" text-anchor="start" class="hd">VENDOR</text><text x="924" y="60.5" text-anchor="end" class="hd">PRICE</text><text x="536" y="111" text-anchor="start" class="t20 b5">Atlas Freight</text><text x="924" y="111" text-anchor="end" class="t20 b5">$4,800</text><text x="536" y="167" text-anchor="start" class="t20 b5">Birch IT</text><text x="924" y="167" text-anchor="end" class="t20 b5">$2,150</text><text x="536" y="223" text-anchor="start" class="t20 b5">Cobalt Phones</text><rect class="cdash" x="776" y="194" width="158" height="44" rx="5"/><text x="924" y="223" text-anchor="end" class="t20 b7">$3,900</text><path class="pa" d="M855,244 V282"/><rect class="pill" x="750" y="282" width="210" height="44" rx="22"/><text x="855" y="310.3" text-anchor="middle" class="t18 b6 ta">last year’s price</text></svg>
+<svg class="fig fig-m" viewBox="0 0 360 716" role="img" aria-label="The contract says see attached price sheet, but the price sheet is missing. The AI fills Cobalt Phones with last year's price">
+<path class="pd" d="M30,4 H286 L330,48 V236 H30 Z"/><path class="pd nf" d="M286,4 V48 H330"/>
+<text x="56" y="48" text-anchor="start" class="hd">CONTRACT</text>
+<path class="pl" d="M56,80 H282"/><path class="pl" d="M56,100 H187"/>
+<rect class="cdash" x="46" y="124" width="268" height="48" rx="6"/><text x="180" y="155" text-anchor="middle" class="t17 b6">Price: see attached price sheet</text>
+<path class="pl" d="M56,200 H302"/><path class="pl" d="M56,220 H198"/>
+<path class="pdd" d="M30,256 H116 L142,282 V396 H30 Z"/><path class="pdd nf" d="M116,256 V282 H142"/>
+<text x="86" y="338" text-anchor="middle" class="t34 b7 ta">?</text>
+<text x="162" y="320" text-anchor="start" class="t20 b6">Price sheet</text><text x="162" y="346" text-anchor="start" class="t20 b6">missing</text>
+<path class="arr" d="M310,248 V406" marker-end="url(#ah4)"/>
+<rect class="sh" x="10" y="420" width="340" height="210" rx="7"/>
+<path class="shh" d="M17,420 H343 a7,7 0 0 1 7,7 V462 H10 V427 a7,7 0 0 1 7,-7 Z"/>
+<path class="grid" d="M210,421 V629"/><path class="grid" d="M11,462 H349"/><path class="grid" d="M11,518 H349"/><path class="grid" d="M11,574 H349"/>
+<text x="26" y="446.5" text-anchor="start" class="hd">VENDOR</text><text x="334" y="446.5" text-anchor="end" class="hd">PRICE</text>
+<text x="26" y="497" text-anchor="start" class="t20 b5">Atlas Freight</text><text x="334" y="497" text-anchor="end" class="t20 b5">$4,800</text>
+<text x="26" y="553" text-anchor="start" class="t20 b5">Birch IT</text><text x="334" y="553" text-anchor="end" class="t20 b5">$2,150</text>
+<text x="26" y="609" text-anchor="start" class="t20 b5">Cobalt Phones</text>
+<rect class="cdash" x="216" y="580" width="128" height="44" rx="5"/><text x="334" y="609" text-anchor="end" class="t20 b7">$3,900</text>
+<path class="pa" d="M280,630 V668"/>
+<rect class="pill" x="140" y="668" width="210" height="44" rx="22"/><text x="245" y="696.3" text-anchor="middle" class="t18 b6 ta">last year’s price</text>
+</svg>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="slide c3" id="rule-2">
+<div class="meta"><div class="chip"><b>2</b><span>Number is missing</span></div><span class="no">05 / 15</span></div>
+<h2><span class="tg">Rule 2:</span> Leave the cell blank and say why.</h2>
+<div class="stack">
+<div class="pp"><div class="pph"><span class="ppl">Prompt</span><button class="copy" type="button">Copy prompt</button></div><div class="ppb"><p>Only fill in <span class="hl">a value you found in a document</span>.</p><p>If you can't find it, <span class="hl">leave the cell blank</span> and add a <span class="hl">"Needs review" note with the reason</span>.</p></div></div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="slide c4" id="decision-3">
+<svg class="defs" aria-hidden="true"><defs><marker id="ah6" viewBox="0 0 12 12" markerWidth="13" markerHeight="13" refX="6" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-ink" d="M1.5,1.5 L11,6 L1.5,10.5 Z"/></marker><marker id="aha6" viewBox="0 0 12 12" markerWidth="13" markerHeight="13" refX="6" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-acc" d="M1.5,1.5 L11,6 L1.5,10.5 Z"/></marker></defs></svg>
+<div class="meta"><div class="chip"><b>3</b><span>Two numbers disagree</span></div><span class="no">06 / 15</span></div>
+<h2><span class="tg">Decision 3:</span> Two prices disagree. The AI writes over yours.</h2>
+<div class="fig-box">
+<svg class="fig fig-d" viewBox="0 18 1040 364" role="img" aria-label="The tracker had $4,200, agreed on a call. The contract says $4,800. After, the AI wrote $4,800 over your $4,200"><path class="pd" d="M10,112 H186 L226,152 V374 H10 Z"/><path class="pd nf" d="M186,112 V152 H226"/><text x="34" y="154" text-anchor="start" class="hd">CONTRACT</text><path class="pl" d="M34,184 H180"/><path class="pl" d="M34,204 H118.7"/><text x="118" y="274" text-anchor="middle" class="t34 b8">$4,800</text><path class="pl" d="M34,314 H196"/><path class="pl" d="M34,334 H196"/><path class="pl" d="M34,354 H128"/><text x="330" y="42" text-anchor="start" class="t20 b6 soft">Before</text><rect class="sh" x="330" y="56" width="420" height="64" rx="7"/><path class="grid" d="M580,57 V119"/><text x="346" y="95" text-anchor="start" class="t20 b5">Atlas Freight</text><text x="734" y="95" text-anchor="end" class="t20 b5">$4,200</text><path class="pls" d="M750,88 H772"/><rect class="pilln" x="772" y="66" width="238" height="44" rx="22"/><rect class="pls" x="793" y="76" width="14" height="24" rx="3.5"/><path class="pls" d="M797.5,95.5 H802.5"/><text x="820" y="94.5" text-anchor="start" class="t18 b6">agreed on a call</text><path class="arr" d="M455,132 V228" marker-end="url(#ah6)"/><text x="330" y="262" text-anchor="start" class="t20 b6 soft">After</text><path class="arr-a" d="M240,308 H322" marker-end="url(#aha6)"/><rect class="sh" x="330" y="276" width="420" height="64" rx="7"/><path class="grid" d="M580,277 V339"/><text x="346" y="315" text-anchor="start" class="t20 b5">Atlas Freight</text><rect class="cacc" x="586" y="282" width="158" height="52" rx="5"/><text x="734" y="315" text-anchor="end" class="t20 b7">$4,800</text><text x="786" y="317" text-anchor="start" class="t24 b7 dimt">$4,200</text><path class="strike" d="M780,309 H872"/></svg>
+<svg class="fig fig-m" viewBox="0 0 360 496" role="img" aria-label="The tracker had $4,200, agreed on a call. The contract says $4,800. After, the AI wrote $4,800 over your $4,200">
+<text x="10" y="22" text-anchor="start" class="t20 b6 soft">Before</text>
+<rect class="sh" x="10" y="34" width="340" height="64" rx="7"/><path class="grid" d="M210,35 V97"/>
+<text x="26" y="73" text-anchor="start" class="t20 b5">Atlas Freight</text><text x="334" y="73" text-anchor="end" class="t20 b5">$4,200</text>
+<path class="pls" d="M290,98 V114"/>
+<rect class="pilln" x="112" y="114" width="238" height="44" rx="22"/><rect class="pls" x="133" y="124" width="14" height="24" rx="3.5"/><path class="pls" d="M137.5,143.5 H142.5"/><text x="160" y="142.5" text-anchor="start" class="t18 b6">agreed on a call</text>
+<path class="pd" d="M10,178 H140 L170,208 V338 H10 Z"/><path class="pd nf" d="M140,178 V208 H170"/>
+<text x="28" y="214" text-anchor="start" class="hd">CONTRACT</text>
+<path class="pl" d="M28,240 H130"/><path class="pl" d="M28,258 H92"/>
+<text x="90" y="304" text-anchor="middle" class="t30 b8">$4,800</text>
+<path class="pl" d="M28,324 H152"/>
+<path class="arr" d="M290,166 V370" marker-end="url(#ah6)"/>
+<text x="10" y="372" text-anchor="start" class="t20 b6 soft">After</text>
+<path class="arr-a" d="M90,346 V370" marker-end="url(#aha6)"/>
+<rect class="sh" x="10" y="384" width="340" height="64" rx="7"/><path class="grid" d="M210,385 V447"/>
+<text x="26" y="423" text-anchor="start" class="t20 b5">Atlas Freight</text>
+<rect class="cacc" x="216" y="390" width="128" height="52" rx="5"/><text x="334" y="423" text-anchor="end" class="t20 b7">$4,800</text>
+<text x="250" y="486" text-anchor="start" class="t24 b7 dimt">$4,200</text><path class="strike" d="M244,478 H336"/>
+</svg>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="slide c4" id="rule-3">
+<div class="meta"><div class="chip"><b>3</b><span>Two numbers disagree</span></div><span class="no">07 / 15</span></div>
+<h2><span class="tg">Rule 3:</span> Don’t pick one. Show me both numbers.</h2>
+<div class="stack">
+<div class="pp"><div class="pph"><span class="ppl">Prompt</span><button class="copy" type="button">Copy prompt</button></div><div class="ppb"><p>If a document disagrees with what's already in the tracker, <span class="hl">don't pick one</span>. <span class="hl">Show me both.</span></p></div></div>
+<svg class="tiny tiny-d" viewBox="0 0 696 68" width="696" height="68" aria-hidden="true"><rect class="sh" x="2" y="2" width="690" height="62" rx="7"/><path class="grid" d="M222,3 V63"/><path class="grid" d="M452,3 V63"/><text x="18" y="40" text-anchor="start" class="t19 b5">Atlas Freight</text><rect class="cacc" x="228" y="8" width="218" height="50" rx="5"/><text x="337" y="40" text-anchor="middle" class="t19 b7">Tracker: $4,200</text><rect class="cacc" x="458" y="8" width="228" height="50" rx="5"/><text x="572" y="40" text-anchor="middle" class="t19 b7">Contract: $4,800</text></svg>
+<svg class="tiny tiny-m" viewBox="0 0 340 136" aria-hidden="true"><rect class="sh" x="2" y="2" width="336" height="132" rx="7"/><text x="18" y="34" text-anchor="start" class="t19 b5">Atlas Freight</text><path class="grid" d="M3,52 H337"/><path class="grid" d="M170,53 V133"/><rect class="cacc" x="8" y="58" width="156" height="70" rx="5"/><text x="86" y="86" text-anchor="middle" class="t16 b6 soft">Tracker</text><text x="86" y="114" text-anchor="middle" class="t22 b7">$4,200</text><rect class="cacc" x="176" y="58" width="156" height="70" rx="5"/><text x="254" y="86" text-anchor="middle" class="t16 b6 soft">Contract</text><text x="254" y="114" text-anchor="middle" class="t22 b7">$4,800</text></svg>
+</div>
+</section>
+
+<!-- 8 -->
+<section class="slide c5" id="decision-4">
+<svg class="defs" aria-hidden="true"><defs><marker id="aha8" viewBox="0 0 12 12" markerWidth="13" markerHeight="13" refX="6" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-acc" d="M1.5,1.5 L11,6 L1.5,10.5 Z"/></marker></defs></svg>
+<div class="meta"><div class="chip"><b>4</b><span>Number isn’t real yet</span></div><span class="no">08 / 15</span></div>
+<h2><span class="tg">Decision 4:</span> A discount isn’t real yet. The AI counts it.</h2>
+<div class="fig-box">
+<svg class="fig fig-d" viewBox="0 0 1040 300" role="img" aria-label="A hoped-for 10% discount on Cobalt Phones gets counted in the total, which flows into the budget, the board deck and the next report"><rect class="sh" x="10" y="16" width="430" height="266" rx="7"/><path class="shh" d="M17,16 H433 a7,7 0 0 1 7,7 V58 H10 V23 a7,7 0 0 1 7,-7 Z"/><path class="grid" d="M260,17 V281"/><path class="grid" d="M11,58 H439"/><path class="grid" d="M11,114 H439"/><path class="grid" d="M11,170 H439"/><path class="grid" d="M11,226 H439"/><text x="26" y="42.5" text-anchor="start" class="hd">VENDOR</text><text x="424" y="42.5" text-anchor="end" class="hd">PRICE</text><text x="26" y="93" text-anchor="start" class="t20 b5">Atlas Freight</text><text x="424" y="93" text-anchor="end" class="t20 b5">$4,800</text><text x="26" y="149" text-anchor="start" class="t20 b5">Birch IT</text><text x="424" y="149" text-anchor="end" class="t20 b5">$2,150</text><text x="26" y="205" text-anchor="start" class="t20 b5">Cobalt Phones</text><rect class="cdash" x="266" y="176" width="168" height="44" rx="5"/><text x="424" y="205" text-anchor="end" class="t20 b7">$4,500</text><text x="26" y="261" text-anchor="start" class="t20 b7">Total</text><text x="424" y="261" text-anchor="end" class="t20 b7">$11,450</text><path class="pa" d="M440,198 H462"/><rect class="pill" x="462" y="176" width="210" height="44" rx="22"/><text x="567" y="204.3" text-anchor="middle" class="t18 b6 ta">hoped-for 10% off</text><path class="arr-a" d="M448,254 H752" marker-end="url(#aha8)"/><path class="arr-a" d="M704,254 V150 H752" marker-end="url(#aha8)"/><path class="arr-a" d="M704,150 V46 H752" marker-end="url(#aha8)"/><rect class="k" x="760" y="4" width="260" height="84" rx="9"/><rect class="fi" opacity=".85" x="785" y="49" width="7" height="12" rx="1.5"/><rect class="fi" opacity=".85" x="795" y="41" width="7" height="20" rx="1.5"/><rect class="fi" opacity=".85" x="805" y="45" width="7" height="16" rx="1.5"/><rect class="fi" opacity=".85" x="815" y="31" width="7" height="30" rx="1.5"/><text x="838" y="54" text-anchor="start" class="t22 b6">Budget</text><rect class="k" x="760" y="108" width="260" height="84" rx="9"/><rect class="pd" x="782" y="135" width="40" height="28" rx="4"/><path class="pls" d="M791,145 H813 M791,154 H805 M802,163 V170 M793,170 H811"/><text x="838" y="158" text-anchor="start" class="t22 b6">Board deck</text><rect class="k" x="760" y="212" width="260" height="84" rx="9"/><path class="pd" d="M787,234 H808 L817,243 V274 H787 Z"/><path class="pd nf" d="M808,234 V243 H817"/><path class="pl thin" d="M794,252 H810"/><path class="pl thin" d="M794,260 H810"/><path class="pl thin" d="M794,268 H803.3"/><text x="838" y="262" text-anchor="start" class="t22 b6">Next report</text></svg>
+<svg class="fig fig-m" viewBox="0 0 360 484" role="img" aria-label="A hoped-for 10% discount on Cobalt Phones gets counted in the total, which flows into the budget, the board deck and the next report">
+<rect class="pill" x="146" y="4" width="210" height="44" rx="22"/><text x="251" y="32.3" text-anchor="middle" class="t18 b6 ta">hoped-for 10% off</text>
+<path class="pa" d="M344,45 V246 H330"/>
+<rect class="sh" x="30" y="64" width="300" height="266" rx="7"/>
+<path class="shh" d="M37,64 H323 a7,7 0 0 1 7,7 V106 H30 V71 a7,7 0 0 1 7,-7 Z"/>
+<path class="grid" d="M210,65 V329"/><path class="grid" d="M31,106 H329"/><path class="grid" d="M31,162 H329"/><path class="grid" d="M31,218 H329"/><path class="grid" d="M31,274 H329"/>
+<text x="46" y="90.5" text-anchor="start" class="hd">VENDOR</text><text x="314" y="90.5" text-anchor="end" class="hd">PRICE</text>
+<text x="46" y="141" text-anchor="start" class="t20 b5">Atlas Freight</text><text x="314" y="141" text-anchor="end" class="t20 b5">$4,800</text>
+<text x="46" y="197" text-anchor="start" class="t20 b5">Birch IT</text><text x="314" y="197" text-anchor="end" class="t20 b5">$2,150</text>
+<text x="46" y="253" text-anchor="start" class="t20 b5">Cobalt Phones</text>
+<rect class="cdash" x="216" y="224" width="108" height="44" rx="5"/><text x="314" y="253" text-anchor="end" class="t20 b7">$4,500</text>
+<text x="46" y="309" text-anchor="start" class="t20 b7">Total</text><text x="314" y="309" text-anchor="end" class="t20 b7">$11,450</text>
+<path class="arr-a" d="M180,334 V368" marker-end="url(#aha8)"/>
+<path class="arr-a" d="M180,346 H60 V368" marker-end="url(#aha8)"/>
+<path class="arr-a" d="M180,346 H300 V368" marker-end="url(#aha8)"/>
+<rect class="k" x="4" y="380" width="112" height="100" rx="9"/>
+<g transform="translate(-743.5,369)"><rect class="fi" opacity=".85" x="785" y="49" width="7" height="12" rx="1.5"/><rect class="fi" opacity=".85" x="795" y="41" width="7" height="20" rx="1.5"/><rect class="fi" opacity=".85" x="805" y="45" width="7" height="16" rx="1.5"/><rect class="fi" opacity=".85" x="815" y="31" width="7" height="30" rx="1.5"/></g>
+<text x="60" y="460" text-anchor="middle" class="t17 b6">Budget</text>
+<rect class="k" x="124" y="380" width="112" height="100" rx="9"/>
+<g transform="translate(-622,265)"><rect class="pd" x="782" y="135" width="40" height="28" rx="4"/><path class="pls" d="M791,145 H813 M791,154 H805 M802,163 V170 M793,170 H811"/></g>
+<text x="180" y="460" text-anchor="middle" class="t17 b6">Board deck</text>
+<rect class="k" x="244" y="380" width="112" height="100" rx="9"/>
+<g transform="translate(-502,164)"><path class="pd" d="M787,234 H808 L817,243 V274 H787 Z"/><path class="pd nf" d="M808,234 V243 H817"/><path class="pl thin" d="M794,252 H810"/><path class="pl thin" d="M794,260 H810"/><path class="pl thin" d="M794,268 H803.3"/></g>
+<text x="300" y="460" text-anchor="middle" class="t17 b6">Next report</text>
+</svg>
+</div>
+</section>
+
+<!-- 9 -->
+<section class="slide c5" id="rule-4">
+<div class="meta"><div class="chip"><b>4</b><span>Number isn’t real yet</span></div><span class="no">09 / 15</span></div>
+<h2><span class="tg">Rule 4:</span> Keep what-ifs out of the real tracker.</h2>
+<div class="stack">
+<div class="pp"><div class="pph"><span class="ppl">Prompt</span><button class="copy" type="button">Copy prompt</button></div><div class="ppb"><p>Keep the main tracker to <span class="hl">what the documents say</span>.</p><p>If I ask for a number the documents don't back up, put it in a <span class="hl">separate, clearly labelled what-if</span>, and <span class="hl">leave the real number alone</span>.</p></div></div>
+<svg class="tiny tiny-d" viewBox="0 0 654 68" width="654" height="68" aria-hidden="true"><rect class="sh" x="2" y="2" width="300" height="62" rx="7"/><path class="tabn" d="M9,2 H144 V64 H9 a7,7 0 0 1 -7,-7 V9 a7,7 0 0 1 7,-7 Z"/><text x="74" y="40" text-anchor="middle" class="t19 b6 soft">Tracker</text><text x="223" y="40.5" text-anchor="middle" class="t22 b7">$5,000</text><rect class="sh" x="350" y="2" width="300" height="62" rx="7"/><path class="taba" d="M357,2 H492 V64 H357 a7,7 0 0 1 -7,-7 V9 a7,7 0 0 1 7,-7 Z"/><text x="422" y="40" text-anchor="middle" class="t19 b7">What-if</text><text x="571" y="40.5" text-anchor="middle" class="t22 b7">$4,500</text></svg>
+<svg class="tiny tiny-m" viewBox="0 0 304 136" aria-hidden="true"><rect class="sh" x="2" y="2" width="300" height="62" rx="7"/><path class="tabn" d="M9,2 H144 V64 H9 a7,7 0 0 1 -7,-7 V9 a7,7 0 0 1 7,-7 Z"/><text x="74" y="40" text-anchor="middle" class="t19 b6 soft">Tracker</text><text x="223" y="40.5" text-anchor="middle" class="t22 b7">$5,000</text><g transform="translate(-348,70)"><rect class="sh" x="350" y="2" width="300" height="62" rx="7"/><path class="taba" d="M357,2 H492 V64 H357 a7,7 0 0 1 -7,-7 V9 a7,7 0 0 1 7,-7 Z"/><text x="422" y="40" text-anchor="middle" class="t19 b7">What-if</text><text x="571" y="40.5" text-anchor="middle" class="t22 b7">$4,500</text></g></svg>
+</div>
+</section>
+
+<!-- 10 -->
+<section class="slide c6" id="decision-5">
+<svg class="defs" aria-hidden="true"><defs><marker id="ah10" viewBox="0 0 12 12" markerWidth="13" markerHeight="13" refX="6" refY="6" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path class="mk-ink" d="M1.5,1.5 L11,6 L1.5,10.5 Z"/></marker></defs></svg>
+<div class="meta"><div class="chip"><b>5</b><span>“Done” isn’t proof</span></div><span class="no">10 / 15</span></div>
+<h2><span class="tg">Decision 5:</span> The AI says “Done.” Nothing proves it.</h2>
+<div class="fig-box">
+<svg class="fig fig-d" viewBox="0 56 1040 272" role="img" aria-label="The AI says: Done, I've updated your tracker. But did every change in your file save?"><text x="14" y="78" text-anchor="start" class="t20 b6 soft">The AI’s message</text><path class="k" d="M26,98 H374 a16,16 0 0 1 16,16 V218 a16,16 0 0 1 -16,16 H56 l-16,14 l2,-14 H26 a16,16 0 0 1 -16,-16 V114 a16,16 0 0 1 16,-16 Z"/><text x="40" y="154" text-anchor="start" class="t24 b7">“Done, I’ve updated</text><text x="40" y="190" text-anchor="start" class="t24 b7">your tracker.”</text><path class="arr" d="M406,166 H522" marker-end="url(#ah10)" stroke-dasharray="2 8"/><text x="544" y="78" text-anchor="start" class="t20 b6 soft">Your file</text><rect class="kf" x="540" y="98" width="400" height="222" rx="9"/><path class="fa" d="M920,98 H933 a7,7 0 0 1 7,7 V118 Z"/><rect class="pd" x="572" y="128" width="132" height="100" rx="7"/><path class="pls" d="M572,161 H704 M572,194 H704 M626,128 V228"/><circle class="badge" cx="704" cy="228" r="27"/><text x="704" y="240" text-anchor="middle" class="t34 b8 ta">?</text><text x="572" y="292" text-anchor="start" class="t22 b7">Did every change save?</text></svg>
+<svg class="fig fig-m" viewBox="0 0 360 508" role="img" aria-label="The AI says: Done, I've updated your tracker. But did every change in your file save?">
+<text x="14" y="20" text-anchor="start" class="t20 b6 soft">The AI’s message</text>
+<path class="k" d="M26,34 H334 a16,16 0 0 1 16,16 V154 a16,16 0 0 1 -16,16 H56 l-16,14 l2,-14 H26 a16,16 0 0 1 -16,-16 V50 a16,16 0 0 1 16,-16 Z"/>
+<text x="40" y="92" text-anchor="start" class="t24 b7">“Done, I’ve updated</text><text x="40" y="128" text-anchor="start" class="t24 b7">your tracker.”</text>
+<path class="arr" d="M180,194 V238" marker-end="url(#ah10)" stroke-dasharray="2 8"/>
+<text x="14" y="268" text-anchor="start" class="t20 b6 soft">Your file</text>
+<rect class="kf" x="10" y="282" width="340" height="222" rx="9"/><path class="fa" d="M330,282 H343 a7,7 0 0 1 7,7 V302 Z"/>
+<rect class="pd" x="42" y="312" width="132" height="100" rx="7"/><path class="pls" d="M42,345 H174 M42,378 H174 M96,312 V412"/>
+<circle class="badge" cx="174" cy="412" r="27"/><text x="174" y="424" text-anchor="middle" class="t34 b8 ta">?</text>
+<text x="42" y="476" text-anchor="start" class="t22 b7">Did every change save?</text>
+</svg>
+</div>
+</section>
+
+<!-- 11 -->
+<section class="slide c6" id="rule-5">
+<div class="meta"><div class="chip"><b>5</b><span>“Done” isn’t proof</span></div><span class="no">11 / 15</span></div>
+<h2><span class="tg">Rule 5:</span> List every change, old and new side by side.</h2>
+<div class="stack">
+<div class="pp"><div class="pph"><span class="ppl">Prompt</span><button class="copy" type="button">Copy prompt</button></div><div class="ppb"><p>Before you change anything, <span class="hl">save a copy of the original</span>.</p><p>When you finish, compare the new file with that copy and <span class="hl">list every value that's different</span>, with the <span class="hl">old and new values side by side</span>.</p><p>Then list <span class="hl">anything you couldn't do</span>.</p></div></div>
+</div>
+</section>
+
+<!-- 12 -->
+<section class="slide c6" id="change-list">
+<div class="meta"><div class="chip"><b>5</b><span>“Done” isn’t proof</span></div><span class="no">12 / 15</span></div>
+<h2>The list shows what went right and what went wrong.</h2>
+<p class="sub">Spot check 3 or 4 lines. ~10 for a big job.</p>
+<div class="fig-box">
+<svg class="fig fig-d" viewBox="0 0 1040 348" role="img" aria-label="A change list with old and new values. Atlas Freight, Birch IT and Cobalt Phones check out. Delta Print changed when it wasn't expected to. Echo Cleaning is missing from the list"><rect class="sh" x="10" y="6" width="660" height="266" rx="7"/><path class="shh" d="M17,6 H663 a7,7 0 0 1 7,7 V48 H10 V13 a7,7 0 0 1 7,-7 Z"/><path class="grid" d="M300,7 V271"/><path class="grid" d="M485,7 V271"/><path class="grid" d="M11,48 H669"/><path class="grid" d="M11,104 H669"/><path class="grid" d="M11,160 H669"/><path class="grid" d="M11,216 H669"/><rect class="cacc" x="15" y="221" width="650" height="46" rx="5"/><text x="26" y="32.5" text-anchor="start" class="hd">VENDOR</text><text x="469" y="32.5" text-anchor="end" class="hd">OLD</text><text x="654" y="32.5" text-anchor="end" class="hd">NEW</text><text x="26" y="83" text-anchor="start" class="t22 b5">Atlas Freight</text><text x="469" y="83" text-anchor="end" class="t22 b5 dimt">$4,200</text><text x="654" y="83" text-anchor="end" class="t22 b7">$4,800</text><text x="26" y="139" text-anchor="start" class="t22 b5">Birch IT</text><text x="469" y="139" text-anchor="end" class="t22 b5 dimt">Mar 1</text><text x="654" y="139" text-anchor="end" class="t22 b7">Apr 1</text><text x="26" y="195" text-anchor="start" class="t22 b5">Cobalt Phones</text><text x="469" y="195" text-anchor="end" class="t22 b5 dimt">$3,900</text><text x="654" y="195" text-anchor="end" class="t22 b7">$4,100</text><text x="26" y="251" text-anchor="start" class="t22 b7">Delta Print</text><text x="469" y="251" text-anchor="end" class="t22 b5 dimt">$1,260</text><text x="654" y="251" text-anchor="end" class="t22 b7">$1,620</text><path class="pls" d="M487,76 H503 M498,71 l5,5 l-5,5"/><path class="pls" d="M487,132 H503 M498,127 l5,5 l-5,5"/><path class="pls" d="M487,188 H503 M498,183 l5,5 l-5,5"/><path class="pls" d="M487,244 H503 M498,239 l5,5 l-5,5"/><circle class="badgen" cx="706" cy="76" r="16"/><path class="pls" d="M698.6,76.6 l5.2,5.4 l9.4,-11.1"/><circle class="badgen" cx="706" cy="132" r="16"/><path class="pls" d="M698.6,132.6 l5.2,5.4 l9.4,-11.1"/><circle class="badgen" cx="706" cy="188" r="16"/><path class="pls" d="M698.6,188.6 l5.2,5.4 l9.4,-11.1"/><circle class="badge" cx="706" cy="244" r="16"/><path class="pa" d="M700.3,238.3 L711.7,249.7 M711.7,238.3 L700.3,249.7"/><rect class="pill" x="738" y="222" width="168" height="44" rx="22"/><text x="822" y="250.3" text-anchor="middle" class="t18 b6 ta">not expected</text><rect class="cblank" x="10" y="286" width="660" height="56" rx="7"/><text x="26" y="321.5" text-anchor="start" class="t22 b6 soft">Echo Cleaning</text><circle class="badge" cx="706" cy="314" r="16"/><path class="pa" d="M700.3,308.3 L711.7,319.7 M711.7,308.3 L700.3,319.7"/><rect class="pill" x="738" y="292" width="184" height="44" rx="22"/><text x="830" y="320.3" text-anchor="middle" class="t18 b6 ta">not on the list</text></svg>
+<svg class="fig fig-m" viewBox="0 0 384 404" role="img" aria-label="A change list with old and new values. Atlas Freight, Birch IT and Cobalt Phones check out. Delta Print changed when it wasn't expected to. Echo Cleaning is missing from the list">
+<rect class="sh" x="4" y="4" width="336" height="296" rx="7"/>
+<path class="shh" d="M11,4 H333 a7,7 0 0 1 7,7 V46 H4 V11 a7,7 0 0 1 7,-7 Z"/>
+<path class="grid" d="M160,5 V299"/><path class="grid" d="M244,5 V299"/>
+<path class="grid" d="M5,46 H339"/><path class="grid" d="M5,102 H339"/><path class="grid" d="M5,158 H339"/><path class="grid" d="M5,214 H339"/>
+<rect class="cacc" x="9" y="219" width="326" height="76" rx="5"/>
+<text x="16" y="30.5" text-anchor="start" class="hd">VENDOR</text><text x="236" y="30.5" text-anchor="end" class="hd">OLD</text><text x="330" y="30.5" text-anchor="end" class="hd">NEW</text>
+<text x="16" y="81" text-anchor="start" class="t19 b5">Atlas Freight</text><text x="236" y="81" text-anchor="end" class="t19 b5 dimt">$4,200</text><text x="330" y="81" text-anchor="end" class="t19 b7">$4,800</text>
+<text x="16" y="137" text-anchor="start" class="t19 b5">Birch IT</text><text x="236" y="137" text-anchor="end" class="t19 b5 dimt">Mar 1</text><text x="330" y="137" text-anchor="end" class="t19 b7">Apr 1</text>
+<text x="16" y="193" text-anchor="start" class="t19 b5">Cobalt Phones</text><text x="236" y="193" text-anchor="end" class="t19 b5 dimt">$3,900</text><text x="330" y="193" text-anchor="end" class="t19 b7">$4,100</text>
+<text x="16" y="248" text-anchor="start" class="t19 b7">Delta Print</text><text x="236" y="248" text-anchor="end" class="t19 b5 dimt">$1,260</text><text x="330" y="248" text-anchor="end" class="t19 b7">$1,620</text>
+<path class="pls" d="M248,74 H262 M257,69 l5,5 l-5,5"/><path class="pls" d="M248,130 H262 M257,125 l5,5 l-5,5"/><path class="pls" d="M248,186 H262 M257,181 l5,5 l-5,5"/><path class="pls" d="M248,241 H262 M257,236 l5,5 l-5,5"/>
+<rect class="pill" x="16" y="260" width="132" height="30" rx="15"/><text x="82" y="280.5" text-anchor="middle" class="t16 b6 ta">not expected</text>
+<circle class="badgen" cx="362" cy="74" r="16"/><path class="pls" d="M354.6,74.6 l5.2,5.4 l9.4,-11.1"/>
+<circle class="badgen" cx="362" cy="130" r="16"/><path class="pls" d="M354.6,130.6 l5.2,5.4 l9.4,-11.1"/>
+<circle class="badgen" cx="362" cy="186" r="16"/><path class="pls" d="M354.6,186.6 l5.2,5.4 l9.4,-11.1"/>
+<circle class="badge" cx="362" cy="241" r="16"/><path class="pa" d="M356.3,235.3 L367.7,246.7 M367.7,235.3 L356.3,246.7"/>
+<rect class="cblank" x="4" y="314" width="336" height="86" rx="7"/>
+<text x="16" y="348" text-anchor="start" class="t19 b6 soft">Echo Cleaning</text>
+<rect class="pill" x="16" y="360" width="148" height="30" rx="15"/><text x="90" y="380.5" text-anchor="middle" class="t16 b6 ta">not on the list</text>
+<circle class="badge" cx="362" cy="341" r="16"/><path class="pa" d="M356.3,335.3 L367.7,346.7 M367.7,335.3 L356.3,346.7"/>
+</svg>
+</div>
+</section>
+
+<!-- 13 -->
+<section class="slide c7" id="all-rules">
+<div class="meta"><div class="chip"><b></b><span>All five rules</span></div><span class="no">13 / 15</span></div>
+<h2>All five rules together. Swap “tracker” for your file.</h2>
+<div class="stack">
+<div class="pp long"><div class="pph"><span class="ppl">Prompt · all five rules</span><button class="copy" type="button">Copy all 5</button></div><div class="ppb"><ul><li>Before you start, list every file and link you need, and say whether you could open each one. If you can't open something, tell me. Don't work around it.</li><li>Only fill in a value you found in a document. If you can't find it, leave the cell blank and add a "Needs review" note with the reason.</li><li>If a document disagrees with what's already in the <span class="var">tracker</span>, don't pick one. Show me both.</li><li>Keep the main <span class="var">tracker</span> to what the documents say. If I ask for a number the documents don't back up, put it in a separate, clearly labelled what-if, and leave the real number alone.</li><li>Before you change anything, save a copy of the original. When you finish, compare the new file with that copy and list every value that's different, with the old and new values side by side. Then list anything you couldn't do.</li></ul></div></div>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="slide c8" id="save-once">
+<div class="meta"><div class="chip"><b></b><span>Save them once</span></div><span class="no">14 / 15</span></div>
+<h2>Save the five rules once, so every job gets them.</h2>
+<div class="stack">
+<div class="pp"><div class="pph"><span class="ppl">Prompt</span><button class="copy" type="button">Copy prompt</button></div><div class="ppb"><p>Add these five rules to the instructions for <span class="var">[project / skill / scheduled task]</span>.</p><p>Keep the change small, and <span class="hl">show me what you changed</span>.</p></div></div>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="slide c9" id="recap">
+<div class="meta"><div class="chip"><b></b><span>Recap</span></div><span class="no">15 / 15</span></div>
+<h2>Recap</h2>
+<ol class="recap">
+<li><span class="n">1</span><span><span class="q">File won’t open?</span> <strong>Tell me. Don’t work around it.</strong></span></li>
+<li><span class="n">2</span><span><span class="q">Number is missing?</span> <strong>Leave it blank and say why.</strong></span></li>
+<li><span class="n">3</span><span><span class="q">Two numbers disagree?</span> <strong>Show me both.</strong></span></li>
+<li><span class="n">4</span><span><span class="q">Number isn’t real yet?</span> <strong>Put it in a what-if tab.</strong></span></li>
+<li><span class="n">5</span><span><span class="q">Job done?</span> <strong>List every change, old and new.</strong></span></li>
+</ol>
+</section>
+
+</div>
+<script>
+(function(){
+  var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+  var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+  function clean(s){return s.replace(/\s+/g,' ').trim();}
+  function promptText(box){
+    var lis=box.querySelectorAll('li');
+    if(lis.length){return [].map.call(lis,function(li,i){return (i+1)+'. '+clean(li.textContent);}).join('\n');}
+    return [].map.call(box.querySelectorAll('p'),function(p){return clean(p.textContent);}).join('\n\n');
+  }
+  function fallbackCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');
+    ta.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta);
+    ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+    var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  [].forEach.call(document.querySelectorAll('.copy'),function(btn){
+    var label=btn.textContent;
+    btn.innerHTML=ICON+'<span>'+label+'</span>';
+    btn.addEventListener('click',function(){
+      var text=promptText(btn.closest('.pp').querySelector('.ppb'));
+      function done(){
+        btn.classList.add('done');btn.innerHTML=CHECK+'<span>Copied</span>';
+        clearTimeout(btn._t);btn._t=setTimeout(function(){btn.classList.remove('done');btn.innerHTML=ICON+'<span>'+label+'</span>';},1800);
+      }
+      if(navigator.clipboard&&window.isSecureContext){
+        navigator.clipboard.writeText(text).then(done,function(){if(fallbackCopy(text))done();});
+      }else if(fallbackCopy(text)){done();}
+    });
+  });
+})();
+</script>
+</body>
+</html>
